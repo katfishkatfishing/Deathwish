@@ -33,7 +33,7 @@ position = Vector2(0, -7.578125)
 shape = SubResource("RectangleShape2D_vg7xi")
 
 [node name="Timer" type="Timer" parent="." unique_id=1082111555]
-wait_time = 0.2
+wait_time = 0.009999999999999998
 one_shot = true
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
