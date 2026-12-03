@@ -44,7 +44,7 @@ custom_maximum_size = Vector2(200, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 10
-size_flags_stretch_ratio = 1.95
+size_flags_stretch_ratio = 15.65
 text = "Resume Game"
 
 [node name="QuitGameButton" type="Button" parent="PauseMenu" unique_id=2108145603]
@@ -53,9 +53,19 @@ custom_maximum_size = Vector2(200, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 2
+size_flags_stretch_ratio = 1.9
 text = "Quit Game"
 
-[node name="ConfirmationMenu" type="VBoxContainer" parent="." unique_id=1689218793]
+[node name="MainMenuButton" type="Button" parent="PauseMenu" unique_id=734986953]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+size_flags_stretch_ratio = 17.33
+text = "Main Menu"
+
+[node name="QuitGameConfirmation" type="VBoxContainer" parent="." unique_id=1689218793]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -63,17 +73,98 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="YesButton" type="Button" parent="ConfirmationMenu" unique_id=674133614]
+[node name="Label" type="Label" parent="QuitGameConfirmation" unique_id=707957175]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+size_flags_stretch_ratio = 1.8
+theme_override_font_sizes/font_size = 24
+text = "Quit game?"
+
+[node name="ForButtons" type="Control" parent="QuitGameConfirmation" unique_id=705561788]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.78
+
+[node name="YesButton" type="Button" parent="QuitGameConfirmation/ForButtons" unique_id=674133614]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -62.5
+offset_right = -50.0
+offset_bottom = -36.5
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
+theme_override_font_sizes/font_size = 20
 text = "Yes"
 
-[node name="NoButton" type="Button" parent="ConfirmationMenu" unique_id=630513755]
-layout_mode = 2
+[node name="NoButton" type="Button" parent="QuitGameConfirmation/ForButtons" unique_id=630513755]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 0
+offset_left = 296.0
+offset_top = 4.0
+offset_right = 346.0
+offset_bottom = 30.0
 size_flags_horizontal = 8
 size_flags_vertical = 2
+theme_override_font_sizes/font_size = 20
+text = "No"
+
+[node name="MainMenuConfirmation" type="VBoxContainer" parent="." unique_id=1538192809]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label2" type="Label" parent="MainMenuConfirmation" unique_id=221692252]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 24
+text = "Return to main menu?"
+
+[node name="Control" type="Control" parent="MainMenuConfirmation" unique_id=323818660]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.35
+
+[node name="MMYesButton" type="Button" parent="MainMenuConfirmation/Control" unique_id=99323634]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 0
+offset_left = 128.0
+offset_top = 11.0
+offset_right = 178.0
+offset_bottom = 37.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 20
+text = "Yes"
+
+[node name="MMNoButton" type="Button" parent="MainMenuConfirmation/Control" unique_id=1229368402]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 0
+offset_left = 288.0
+offset_top = 11.0
+offset_right = 338.0
+offset_bottom = 33.0
+size_flags_horizontal = 8
+size_flags_vertical = 2
+theme_override_font_sizes/font_size = 20
 text = "No"
 
 [connection signal="pressed" from="PauseMenu/ResumeGameButton" to="." method="_on_resume_game_button_pressed"]
 [connection signal="pressed" from="PauseMenu/QuitGameButton" to="." method="_on_quit_game_button_pressed"]
+[connection signal="pressed" from="PauseMenu/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="QuitGameConfirmation/ForButtons/YesButton" to="." method="_on_yes_button_pressed"]
+[connection signal="pressed" from="QuitGameConfirmation/ForButtons/NoButton" to="." method="_on_no_button_pressed"]
+[connection signal="pressed" from="MainMenuConfirmation/Control/MMYesButton" to="." method="_on_mm_yes_button_pressed"]
+[connection signal="pressed" from="MainMenuConfirmation/Control/MMNoButton" to="." method="_on_mm_no_button_pressed"]
