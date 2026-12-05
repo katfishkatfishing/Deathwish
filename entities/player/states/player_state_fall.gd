@@ -30,6 +30,8 @@ func handle_input(event: InputEvent) -> PlayerState:
 			return jump
 		else:
 			buffer_timer = jump_buffer_time
+	if event.is_action_pressed("dash"):
+		return dash
 	return next_state
 	
 func process(delta: float)  -> PlayerState:

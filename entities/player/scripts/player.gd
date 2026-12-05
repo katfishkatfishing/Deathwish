@@ -39,6 +39,8 @@ var hp: float = 100.0:
 	set(value):
 		hp = clampf(value, 0.0, max_hp)
 		Messages.player_health_changed.emit(hp, max_hp)
+		if hp <= 0.0 and not dead:
+			die()
 
 var max_hp: float = 100.0:
 	set(value):
@@ -49,6 +51,7 @@ var max_hp: float = 100.0:
 var dash: bool = false
 var double_jump: bool = false
 var ground_slam: bool = false
+var dead: bool = false
 #endregion
 
 func _ready() -> void:
@@ -83,7 +86,7 @@ func _physics_process(delta: float) -> void:
 	#apply gravity to jump
 	velocity.y += (gravity * gravity_multiplier) * delta
 	
-	velocity.y = clampf(velocity.y, -1000.0, max_fall_velocity)
+	velocity.y = clampf(velocity.y, -800.0, max_fall_velocity)
 	
 	#execute movement & collisions
 	move_and_slide()
@@ -150,3 +153,11 @@ func add_debug_indicator(color: Color = Color.RED) -> void:
 
 func on_player_healed(amount: float) -> void:
 	hp = min(hp + amount, max_hp)
+
+func die() -> void:
+	dead = true
+	velocity = Vector2.ZERO
+	set_physics_process(false)
+	set_process_unhandled_input(false)
+	#sprite.play("die anim not yet here")
+	SaveManager.load_game(SaveManager.current_slot)

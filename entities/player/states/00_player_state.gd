@@ -6,6 +6,7 @@ extends Node
 @onready var jump: PlayerState = %Jump
 @onready var fall: PlayerState = %Fall
 @onready var crouch: PlayerState = %Crouch
+@onready var dash: PlayerState = %Dash
 
 var player: Player
 var next_state: PlayerState

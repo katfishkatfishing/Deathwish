@@ -4,7 +4,7 @@ extends Area2D
 
 func _on_body_entered(body: CharacterBody2D) -> void:
 	print("in")
-	if body is Player:
+	if body == get_tree().get_first_node_in_group("player"):
 		print("entered hitbox")
 		body.hp -= damage
 		if body.hp <= 0.0:

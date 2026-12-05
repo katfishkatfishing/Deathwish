@@ -113,6 +113,9 @@ func setup_player() -> void:
 	player.dash = save_data.get("dash", false)
 	player.double_jump = save_data.get("double_jump", false)
 	player.ground_slam = save_data.get("ground_slam", false)
+	player.dead = false
+	player.set_physics_process(true)
+	player.set_process_unhandled_input(true)
 	
 	if save_data.has("x") and save_data.has("y"):
 		player.global_position = Vector2(

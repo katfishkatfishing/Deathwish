@@ -10,6 +10,8 @@ func handle_input(event: InputEvent) -> PlayerState:
 	#jumpp when stationary
 	if event.is_action_pressed("jump"):
 		return jump
+	if event.is_action_pressed("dash"):
+		return dash
 	return next_state
 
 func process(_delta: float) -> PlayerState:
