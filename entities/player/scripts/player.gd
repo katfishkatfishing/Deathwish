@@ -161,3 +161,6 @@ func die() -> void:
 	set_process_unhandled_input(false)
 	#sprite.play("die anim not yet here")
 	SaveManager.load_game(SaveManager.current_slot)
+
+func _on_spike_body_entered(body: Node2D) -> void:
+	pass # Replace with function body.
