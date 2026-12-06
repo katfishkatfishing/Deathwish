@@ -42,7 +42,7 @@ func create_new_game_save(slot: int) -> void:
 		"scene_path": new_game_scene,
 		"hp": 100.0,
 		"max_hp": 100.0,
-		"dash": false,
+		"dash": true,
 		"double_jump": false,
 		"ground_slam": false,
 		"discovered_areas": discovered_areas,
@@ -110,12 +110,15 @@ func setup_player() -> void:
 	player.max_hp = save_data.get("max_hp", 100.0)
 	player.hp = save_data.get("hp", 100.0)
 	
-	player.dash = save_data.get("dash", false)
+	player.dash = save_data.get("dash", true)
 	player.double_jump = save_data.get("double_jump", false)
 	player.ground_slam = save_data.get("ground_slam", false)
 	player.dead = false
 	player.set_physics_process(true)
 	player.set_process_unhandled_input(true)
+	
+	player.can_dash = true
+	player.dash_cd_timer = 0.0
 	
 	if save_data.has("x") and save_data.has("y"):
 		player.global_position = Vector2(

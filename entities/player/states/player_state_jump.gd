@@ -18,7 +18,7 @@ func handle_input(event: InputEvent) -> PlayerState:
 	if event.is_action_released("jump"):
 		player.velocity.y *= 0.5
 		return fall
-	if event.is_action_pressed("dash"):
+	if event.is_action_pressed("dash") and player.can_do_dash():
 		return dash
 	return next_state
 	
@@ -27,6 +27,8 @@ func physics_process(_delta: float) -> PlayerState:
 	if player.velocity.y >= 0.0:
 		return fall
 	elif player.is_on_floor():
+		if player.direction.x != 0.0:
+			return run
 		return idle
 		
 	#air control

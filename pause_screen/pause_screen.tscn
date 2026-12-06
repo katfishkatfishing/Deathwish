@@ -47,23 +47,23 @@ size_flags_vertical = 10
 size_flags_stretch_ratio = 15.65
 text = "Resume Game"
 
-[node name="QuitGameButton" type="Button" parent="PauseMenu" unique_id=2108145603]
-custom_minimum_size = Vector2(200, 0)
-custom_maximum_size = Vector2(200, -1)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 2
-size_flags_stretch_ratio = 1.9
-text = "Quit Game"
-
 [node name="MainMenuButton" type="Button" parent="PauseMenu" unique_id=734986953]
 custom_minimum_size = Vector2(200, 0)
 custom_maximum_size = Vector2(200, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 2
-size_flags_stretch_ratio = 17.33
+size_flags_stretch_ratio = 1.38
 text = "Main Menu"
+
+[node name="QuitGameButton" type="Button" parent="PauseMenu" unique_id=2108145603]
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 2
+size_flags_stretch_ratio = 10.68
+text = "Quit Game"
 
 [node name="QuitGameConfirmation" type="VBoxContainer" parent="." unique_id=1689218793]
 visible = false
@@ -162,8 +162,8 @@ theme_override_font_sizes/font_size = 20
 text = "No"
 
 [connection signal="pressed" from="PauseMenu/ResumeGameButton" to="." method="_on_resume_game_button_pressed"]
-[connection signal="pressed" from="PauseMenu/QuitGameButton" to="." method="_on_quit_game_button_pressed"]
 [connection signal="pressed" from="PauseMenu/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="PauseMenu/QuitGameButton" to="." method="_on_quit_game_button_pressed"]
 [connection signal="pressed" from="QuitGameConfirmation/ForButtons/YesButton" to="." method="_on_yes_button_pressed"]
 [connection signal="pressed" from="QuitGameConfirmation/ForButtons/NoButton" to="." method="_on_no_button_pressed"]
 [connection signal="pressed" from="MainMenuConfirmation/Control/MMYesButton" to="." method="_on_mm_yes_button_pressed"]

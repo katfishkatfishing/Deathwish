@@ -5,7 +5,7 @@ extends CharacterBody2D
 @onready var collision_stand: CollisionShape2D = $CollisionStand
 @onready var collision_crouch: CollisionShape2D = $CollisionCrouch
 @onready var oneway_platform_raycast: RayCast2D = $OnewayPlatformRaycast
-@onready var move_speed: float = 150.0
+@onready var move_speed: float = 100.0
 @onready var max_fall_velocity: float = 600.0
 
 const DEBUG_JUMP_INDICATOR = preload("res://entities/player/debug_jump_indicator.tscn")
@@ -48,10 +48,14 @@ var max_hp: float = 100.0:
 		Messages.player_health_changed.emit(hp, max_hp)
 		
 
-var dash: bool = false
+var dash: bool = true
 var double_jump: bool = false
 var ground_slam: bool = false
 var dead: bool = false
+
+@export var dash_cd: float = 0.8
+var dash_cd_timer: float = 0.0
+var can_dash: bool = true
 #endregion
 
 func _ready() -> void:
@@ -87,6 +91,11 @@ func _physics_process(delta: float) -> void:
 	velocity.y += (gravity * gravity_multiplier) * delta
 	
 	velocity.y = clampf(velocity.y, -800.0, max_fall_velocity)
+	
+	dash_cd_timer = maxf(dash_cd_timer - delta, 0.0)
+	
+	if is_on_floor():
+		can_dash = true
 	
 	#execute movement & collisions
 	move_and_slide()
@@ -164,3 +173,9 @@ func die() -> void:
 
 func _on_spike_body_entered(body: Node2D) -> void:
 	pass # Replace with function body.
+
+func can_do_dash() -> bool:
+	if dash == true and can_dash == true and dash_cd_timer <= 0.0:
+		return true
+	return false
+	

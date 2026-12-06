@@ -20,7 +20,7 @@ func exit() -> void:
 
 	#temp visuals 2
 	player.sprite.scale.y = 1.0
-	player.sprite.position.y = -24
+	player.sprite.position.y = -28
 
 func handle_input(event: InputEvent) -> PlayerState:
 	if event.is_action_pressed("jump"):
@@ -31,7 +31,7 @@ func handle_input(event: InputEvent) -> PlayerState:
 			#if on regular ground, normal jump
 		else:
 			return jump
-	if event.is_action_pressed("dash"):
+	if event.is_action_pressed("dash") and player.can_do_dash():
 		return dash
 	return next_state
 	

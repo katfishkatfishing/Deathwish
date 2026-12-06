@@ -20,10 +20,14 @@ func enter() -> void:
 	player.velocity.y = 0.0
 	player.velocity.x = dash_speed * dash_direction
 	player.sprite.play("Dash(" + player.facing_direction + ")")
+	
+	player.can_dash = false
 
 func exit() -> void:
 	player.gravity_multiplier = 1.0
-	player.velocity.x = 0.0
+	player.velocity.x = player.direction.x * player.move_speed
+	
+	player.dash_cd_timer = player.dash_cd
 
 func physics_process(_delta: float) -> PlayerState:
 	dash_timer -= _delta

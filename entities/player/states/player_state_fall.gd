@@ -30,7 +30,7 @@ func handle_input(event: InputEvent) -> PlayerState:
 			return jump
 		else:
 			buffer_timer = jump_buffer_time
-	if event.is_action_pressed("dash"):
+	if event.is_action_pressed("dash") and player.can_do_dash():
 		return dash
 	return next_state
 	
@@ -46,10 +46,14 @@ func physics_process(_delta: float) -> PlayerState:
 		
 		if buffer_timer > 0.0:
 			return jump
-
+			
+		if player.direction.x != 0.0:
+			return run
+		
 		return idle
 		
 	#air control while falling
 	player.velocity.x = player.direction.x * player.move_speed
+	player.sprite.play("Falling(" + player.facing_direction + ")")
 	
 	return next_state

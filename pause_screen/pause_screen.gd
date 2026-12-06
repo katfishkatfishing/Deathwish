@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-func _unhandled_input(event: InputEvent) -> void:
+func _unhandled_input(_event: InputEvent) -> void:
 	if not Input.is_action_just_pressed("ui_cancel"):
 		return
 	if get_tree().get_first_node_in_group("player") == null:
