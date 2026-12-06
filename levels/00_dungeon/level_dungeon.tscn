@@ -603,7 +603,7 @@ script = ExtResource("1_vg7xi")
 [node name="Player" parent="." unique_id=1882587580 instance=ExtResource("1_jnbdc")]
 z_index = 1
 material = SubResource("CanvasItemMaterial_vg7xi")
-position = Vector2(640, -200)
+position = Vector2(-192, -31)
 collision_layer = 1
 
 [node name="Camera2D2" type="Camera2D" parent="Player" unique_id=1894316733]
