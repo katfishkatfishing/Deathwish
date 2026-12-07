@@ -7,7 +7,7 @@ var save_data: Dictionary = {}
 var discovered_areas: Array = []
 var persistent_data: Dictionary = {}
 
-var new_game_scene: String = "res://levels/00_dungeon/01.tscn"
+var new_game_scene: String = "res://levels/00_dungeon/level_dungeon.tscn"
 
 func _ready() -> void:
 	SceneManager.scene_entered.connect(on_scene_entered)
