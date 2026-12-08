@@ -942,6 +942,9 @@ horizontal_alignment = 1
 [node name="PlayerSpawn" parent="." unique_id=1297226535 instance=ExtResource("10_w6yjx")]
 position = Vector2(-242, -15)
 
+[node name="Slimy4" parent="." unique_id=206730994 instance=ExtResource("8_jobnm")]
+position = Vector2(2681, 74)
+
 [connection signal="body_entered" from="TeleportZone" to="." method="_on_teleport_zone_body_entered"]
 [connection signal="body_entered" from="PopUpZone" to="PopUpZone" method="_on_body_entered"]
 [connection signal="body_exited" from="PopUpZone" to="PopUpZone" method="_on_body_exited"]

@@ -100,6 +100,9 @@ Escape={
 2d_physics/layer_1="ground"
 2d_physics/layer_2="oneway_platform"
 2d_physics/layer_5="player"
+2d_physics/layer_6="enemy"
+2d_physics/layer_7="player_hurtbox"
+2d_physics/layer_8="enemy_hurtbox"
 
 [physics]
 

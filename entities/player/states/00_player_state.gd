@@ -26,5 +26,5 @@ func handle_input(_event: InputEvent) -> PlayerState:
 func process(_delta: float) -> PlayerState:
 	return next_state
 
-func physics_update(_delta: float) -> void:
-	pass
+func physics_process(_delta: float) -> PlayerState:
+	return next_state

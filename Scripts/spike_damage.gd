@@ -28,9 +28,7 @@ func _inflict_damage() -> void:
 	if target_body and is_instance_valid(target_body):
 		if target_body.has_method("take_damage"):
 			target_body.take_damage(damage_amount)
-		else:
-			target_body.hp -= damage_amount
-			Messages.player_health_changed.emit(target_body.hp, target_body.max_hp)
+
 
 func _on_damage_timer_timeout() -> void:
 	# Called repeatedly every 0.5 seconds while the player stays inside

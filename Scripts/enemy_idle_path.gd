@@ -34,12 +34,12 @@ func _process(delta: float) -> void:
 		position.x += direction * Speed * delta
 
 
-func _on_sensebox_body_entered(body: CharacterBody2D) -> void:
+func _on_sensebox_body_entered(body: Node2D) -> void:
 	print("entered")
-	if body is Player:
+	if body.is_in_group("player"):
 		player = body
 
-func _on_sensebox_body_exited(body: CharacterBody2D) -> void:
+func _on_sensebox_body_exited(body: Node2D) -> void:
 	print("exited")
-	if body == Player:
+	if body == player:
 		player = null

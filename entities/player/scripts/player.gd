@@ -171,11 +171,13 @@ func die() -> void:
 	#sprite.play("die anim not yet here")
 	SaveManager.load_game(SaveManager.current_slot)
 
-func _on_spike_body_entered(body: Node2D) -> void:
-	pass # Replace with function body.
-
 func can_do_dash() -> bool:
 	if dash == true and can_dash == true and dash_cd_timer <= 0.0:
 		return true
 	return false
+
+func take_damage(dmg: float) -> void:
+	if dead == true:
+		return
+	hp -= dmg
 	

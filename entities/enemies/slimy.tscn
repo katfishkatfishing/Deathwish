@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://d0nhts56l55ta"]
 
 [ext_resource type="Script" uid="uid://bqxhfe7u4ykyu" path="res://Scripts/enemy_idle_path.gd" id="1_7nbvt"]
-[ext_resource type="Texture2D" uid="uid://dla773xunkuqp" path="res://Assets/godot asset/brackeys_platformer_assets/brackeys_platformer_assets/sprites/slime_green.png" id="1_anuds"]
+[ext_resource type="Texture2D" uid="uid://dla773xunkuqp" path="res://assets/godot asset/brackeys_platformer_assets/brackeys_platformer_assets/sprites/slime_green.png" id="1_anuds"]
 [ext_resource type="Script" uid="uid://s83vog6exnc3" path="res://Scripts/killzone.gd" id="2_7nbvt"]
+[ext_resource type="Script" uid="uid://cqj7ht6x525mu" path="res://general/combat/hitbox.gd" id="4_11ecd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_11ecd"]
 atlas = ExtResource("1_anuds")
@@ -46,6 +47,9 @@ radius = 5.0990195
 [sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
 radius = 54.91812
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_d5sc8"]
+radius = 5.0
+
 [node name="Slimy" type="Node2D" unique_id=636936196]
 light_mask = 17
 visibility_layer = 17
@@ -59,7 +63,8 @@ frame = 3
 frame_progress = 0.37587854
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1697904796]
-collision_mask = 3
+collision_layer = 0
+collision_mask = 16
 script = ExtResource("2_7nbvt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=635183115]
@@ -75,10 +80,20 @@ position = Vector2(0, 6)
 target_position = Vector2(7, 0)
 
 [node name="Sensebox" type="Area2D" parent="." unique_id=20114762]
-collision_mask = 3
+collision_layer = 0
+collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sensebox" unique_id=594301819]
 shape = SubResource("CircleShape2D_yf5fn")
+
+[node name="TempHitbox" type="Area2D" parent="." unique_id=1804494625]
+collision_layer = 0
+collision_mask = 64
+script = ExtResource("4_11ecd")
+
+[node name="TempHitboxCOllision" type="CollisionShape2D" parent="TempHitbox" unique_id=1438493741]
+position = Vector2(0, 6)
+shape = SubResource("CircleShape2D_d5sc8")
 
 [connection signal="body_entered" from="Hitbox" to="Hitbox" method="_on_body_entered"]
 [connection signal="body_entered" from="Sensebox" to="." method="_on_sensebox_body_entered"]

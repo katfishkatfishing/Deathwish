@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://cq4rg6ksqbx83" path="res://entities/player/states/player_state_crouch.gd" id="6_g6k8r"]
 [ext_resource type="Script" uid="uid://3w72y0mkjcgd" path="res://entities/player/scripts/input_hints.gd" id="7_boad6"]
 [ext_resource type="Script" uid="uid://dj2awghbd4wf4" path="res://entities/player/states/player_state_dash.gd" id="8_bectd"]
+[ext_resource type="Script" uid="uid://g26m3ti5pyx" path="res://general/combat/hurtbox.gd" id="10_wvtmh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_32hag"]
 atlas = ExtResource("2_rgyib")
@@ -417,6 +418,10 @@ height = 43.0
 radius = 5.5
 height = 22.0
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
+radius = 5.5
+height = 43.0
+
 [node name="Player" type="CharacterBody2D" unique_id=1481464361 groups=["can_trigger_platform", "player"]]
 collision_layer = 16
 collision_mask = 3
@@ -490,3 +495,12 @@ text = "Action"
 horizontal_alignment = 1
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=921406746]
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=849560759]
+collision_layer = 64
+collision_mask = 0
+script = ExtResource("10_wvtmh")
+
+[node name="HurtboxCollision" type="CollisionShape2D" parent="Hurtbox" unique_id=852960256]
+position = Vector2(-0.5, -21.5)
+shape = SubResource("CapsuleShape2D_g4v7s")
