@@ -17,10 +17,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if iframe_timer > 0.0:
 		iframe_timer -= delta
-	else:
-		is_invincible = false
-		set_deferred("monitoring", true)
-		
+		if iframe_timer <= 0.0:
+			is_invincible = false
+			set_deferred("monitorable", true)
+
 func receive_hit(hit: Hitbox) -> void:
 	if is_invincible == true:
 		return
@@ -32,4 +32,4 @@ func be_invincible(duration: float) -> void:
 	is_invincible = true
 	print("iframe start")
 	iframe_timer = duration
-	set_deferred("monitarable", false)
+	set_deferred("monitorable", false)

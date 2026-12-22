@@ -25,29 +25,28 @@ func _ready() -> void:
 	
 	area_entered.connect(on_area_entered)
 	area_exited.connect(on_area_exited)
-	
+
 func on_area_entered(area: Area2D) -> void:
 	var hurtbox: Hurtbox = area as Hurtbox
 	if not hurtbox or hit_targets.has(hurtbox):
 		return
 	hit_targets.append(hurtbox)
 	hurtbox.receive_hit(self)
-	
+
 func on_area_exited(area: Area2D) -> void:
 	var hurtbox: Hurtbox = area as Hurtbox
-	if not hurtbox or hit_targets.has(hurtbox):
+	if not hurtbox or not hit_targets.has(hurtbox):
 		return
 	hit_targets.erase(hurtbox)
-	
+
 func activate() -> void:
-	hit_targets = []
-	set_deferred("monitoring", false)
+	hit_targets.clear()
+	set_deferred("monitoring", true)
 	await get_tree().physics_frame
 	
-	for targets in hit_targets:
-		get_overlapping_areas()
-		on_area_entered(targets)
-		
+	for area in get_overlapping_areas():
+		on_area_entered(area)
+
 func deactivate() -> void:
 	set_deferred("monitoring", false)
 	hit_targets = []

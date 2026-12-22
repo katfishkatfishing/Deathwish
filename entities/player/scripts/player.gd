@@ -1,6 +1,7 @@
 class_name Player
 extends CharacterBody2D
 
+@onready var hurtbox: Hurtbox = $Hurtbox
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var collision_stand: CollisionShape2D = $CollisionStand
 @onready var collision_crouch: CollisionShape2D = $CollisionCrouch
@@ -72,6 +73,11 @@ func _ready() -> void:
 	
 	initialise_states()
 	
+	hurtbox.hurt.connect(_on_hurt)
+
+func _on_hurt(hitbox: Hitbox) -> void:
+	take_damage(hitbox.damage)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("action"):
 		Messages.player_interacted.emit(self)

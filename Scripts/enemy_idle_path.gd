@@ -5,6 +5,8 @@ const Chase_speed = 100
 var direction = 1
 var player: CharacterBody2D = null
 
+@export var damage_amount: float = 5
+
 @onready var ray_cast_left: RayCast2D = $RayCastLeft
 @onready var ray_cast_right: RayCast2D = $RayCastRight
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
